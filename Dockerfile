@@ -29,6 +29,9 @@ RUN [ -f .env ] || cp .env.example .env \
     && touch database/database.sqlite \
     && php artisan migrate --force
 
+# Build frontend assets for testing
+RUN npm run build
+
 # Let Laravel and Vite listen outside the container, on their default ports
 ENV SERVER_HOST=0.0.0.0
 ENV LARAVEL_SAIL=1
